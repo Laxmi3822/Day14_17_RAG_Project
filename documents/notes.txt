@@ -1,0 +1,15 @@
+Python Programming:
+Python is a high-level programming language.
+It supports object-oriented programming, functions, modules and automation.
+
+Artificial Intelligence:
+Artificial Intelligence enables machines to perform tasks that normally require human intelligence.
+Machine Learning is a subset of Artificial Intelligence.
+
+Database Management:
+PostgreSQL is a relational database management system.
+SQL is used to store, retrieve and manage structured data.
+
+FastAPI:
+FastAPI is a Python framework for building REST APIs.
+It supports automatic API documentation using Swagger UI.
