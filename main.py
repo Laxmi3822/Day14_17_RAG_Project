@@ -200,6 +200,45 @@ logger.info("Document embeddings generated successfully")
 
 
 # ==========================================================
+# 7.1 TOP-K SEMANTIC DOCUMENT RETRIEVAL
+# ==========================================================
+
+def retrieve_documents(query: str, top_k: int = 3):
+
+    if top_k <= 0:
+        raise ValueError("top_k must be greater than zero")
+
+    # Generate query embedding
+    query_embedding = model.encode(
+        [query],
+        convert_to_numpy=True,
+        normalize_embeddings=True
+    )[0]
+
+    # Calculate cosine similarity
+    similarities = np.dot(
+        document_embeddings,
+        query_embedding
+    )
+
+    # Get top-K document indices
+    ranked_indices = np.argsort(similarities)[::-1][:top_k]
+
+    # Prepare ranked results
+    results = []
+
+    for index in ranked_indices:
+
+        results.append({
+            "document_id": int(index),
+            "content": documents[index],
+            "similarity": round(float(similarities[index]), 4)
+        })
+
+    return results
+
+
+# ==========================================================
 # 8. PYDANTIC REQUEST VALIDATION
 # ==========================================================
 
@@ -341,6 +380,35 @@ def get_documents():
         "documents": documents
     }
 
+# ==========================================================
+# 14.1 TOP-K SEMANTIC SEARCH
+# ==========================================================
+
+@app.get("/search")
+def search_documents(
+    query: str,
+    top_k: int = 3
+):
+
+    if not query.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Query cannot be empty"
+        )
+
+    if top_k < 1 or top_k > len(documents):
+        raise HTTPException(
+            status_code=400,
+            detail=f"top_k must be between 1 and {len(documents)}"
+        )
+
+    results = retrieve_documents(query, top_k)
+
+    return {
+        "query": query,
+        "total_results": len(results),
+        "results": results
+    }
 
 # ==========================================================
 # 15. AI SEMANTIC SEARCH

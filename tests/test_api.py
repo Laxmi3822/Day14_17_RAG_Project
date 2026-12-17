@@ -42,3 +42,65 @@ def test_ask():
 def test_history():
     response = client.get("/history")
     assert response.status_code == 200
+
+# ==========================================================
+# DAY 20: TOP-K SEMANTIC SEARCH TESTS
+# ==========================================================
+
+def test_search():
+    response = client.get(
+        "/search",
+        params={
+            "query": "What is PostgreSQL?",
+            "top_k": 3
+        }
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["query"] == "What is PostgreSQL?"
+    assert data["total_results"] == 3
+    assert len(data["results"]) == 3
+
+    assert "document_id" in data["results"][0]
+    assert "content" in data["results"][0]
+    assert "similarity" in data["results"][0]
+
+
+def test_search_top_1():
+    response = client.get(
+        "/search",
+        params={
+            "query": "What is Python?",
+            "top_k": 1
+        }
+    )
+
+    assert response.status_code == 200
+    assert response.json()["total_results"] == 1
+
+
+def test_search_invalid_top_k():
+    response = client.get(
+        "/search",
+        params={
+            "query": "What is Python?",
+            "top_k": 0
+        }
+    )
+
+    assert response.status_code == 400
+
+
+def test_search_empty_query():
+    response = client.get(
+        "/search",
+        params={
+            "query": "   ",
+            "top_k": 3
+        }
+    )
+
+    assert response.status_code == 400

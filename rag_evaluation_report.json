@@ -1,0 +1,56 @@
+{
+    "evaluation_date": "2026-12-17T14:05:34.713569",
+    "evaluation_type": "Real RAG Retrieval",
+    "total_queries": 4,
+    "metrics": {
+        "Precision@K": 0.3333333333333333,
+        "Recall@K": 1.0,
+        "MRR": 1.0
+    },
+    "query_results": [
+        {
+            "query": "What is Python?",
+            "retrieved": [
+                0,
+                3,
+                1
+            ],
+            "relevant": [
+                0
+            ]
+        },
+        {
+            "query": "What is machine learning?",
+            "retrieved": [
+                1,
+                0,
+                2
+            ],
+            "relevant": [
+                1
+            ]
+        },
+        {
+            "query": "What is PostgreSQL?",
+            "retrieved": [
+                2,
+                0,
+                3
+            ],
+            "relevant": [
+                2
+            ]
+        },
+        {
+            "query": "What is FastAPI?",
+            "retrieved": [
+                3,
+                0,
+                1
+            ],
+            "relevant": [
+                3
+            ]
+        }
+    ]
+}

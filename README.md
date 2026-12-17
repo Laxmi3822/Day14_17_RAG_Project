@@ -1,12 +1,14 @@
 # AI-Powered Intelligent Document Search API
 
-A Retrieval-Augmented Generation (RAG)-based document search API built using Python, FastAPI, Sentence Transformers, and PostgreSQL.
+A Retrieval-Augmented Generation (RAG)-based document search API built using Python, FastAPI, Sentence Transformers, NumPy, and PostgreSQL.
 
 ## Project Overview
 
-This project allows users to search documents using natural-language questions. It generates semantic embeddings, identifies relevant document content, and returns the most relevant answer.
+This project provides intelligent document retrieval using natural-language queries and semantic similarity.
 
-It also stores user queries and responses in PostgreSQL.
+It generates text embeddings, ranks documents based on cosine similarity, and returns the most relevant results.
+
+The application also stores user queries and responses in PostgreSQL and provides retrieval evaluation metrics to measure search quality.
 
 ## Technologies Used
 
@@ -23,7 +25,8 @@ It also stores user queries and responses in PostgreSQL.
 
 - Semantic document search
 - Text embedding generation
-- Similarity-based document retrieval
+- Top-K document retrieval
+- Cosine similarity ranking
 - PostgreSQL query history
 - REST API endpoints
 - Swagger API documentation
@@ -31,7 +34,10 @@ It also stores user queries and responses in PostgreSQL.
 - Database connectivity monitoring
 - Request logging
 - Response-time metrics
-- Automated API testing
+- Retrieval evaluation
+- Precision@K, Recall@K, and Mean Reciprocal Rank (MRR)
+- JSON evaluation report generation
+- Automated API and unit testing
 
 ## API Endpoints
 
@@ -42,23 +48,70 @@ It also stores user queries and responses in PostgreSQL.
 | GET | `/ready` | Readiness check |
 | GET | `/db-status` | Database connectivity |
 | GET | `/documents` | Retrieve documents |
+| GET | `/search` | Top-K semantic document search |
 | POST | `/ask` | Ask a question |
 | GET | `/history` | Retrieve query history |
 | GET | `/metrics` | API performance metrics |
 | GET | `/info` | Application information |
 
+## Example Semantic Search
+
+**Request:**
+
+```text
+GET /search?query=What%20is%20PostgreSQL?&top_k=3
+```
+
+**Example response:**
+
+```json
+{
+    "query": "What is PostgreSQL?",
+    "total_results": 3,
+    "results": [
+        {
+            "document_id": 2,
+            "content": "Database Management...",
+            "similarity": 0.8556
+        }
+    ]
+}
+```
+
+## Retrieval Evaluation
+
+The project evaluates actual semantic retrieval results using three metrics:
+
+- **Precision@K:** Measures the proportion of retrieved documents that are relevant.
+- **Recall@K:** Measures how many relevant documents are retrieved.
+- **MRR:** Measures how highly the first relevant document is ranked.
+
+Run the evaluation:
+
+```powershell
+python evaluate_rag.py
+```
+
+The evaluation report is automatically saved as:
+
+```text
+rag_evaluation_report.json
+```
+
+The current evaluation uses four manually labeled test queries.
+
 ## Installation and Execution
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```powershell
+git clone https://github.com/Laxmi3822/Day14_17_RAG_Project.git
 cd Day14_17_RAG_Project
 ```
 
 ### 2. Configure environment variables
 
-Set your PostgreSQL configuration:
+Configure your PostgreSQL connection:
 
 - DB_HOST
 - DB_PORT
@@ -70,7 +123,7 @@ Never upload database passwords or `.env` files to GitHub.
 
 ### 3. Start the API
 
-Use the Python environment containing the required project dependencies:
+Use a Python environment containing the required dependencies:
 
 ```powershell
 python -m uvicorn main:app --reload
@@ -90,18 +143,23 @@ python -m pytest -v
 
 ## Test Results
 
-- Total test cases: 7
-- Passed: 7
+Latest test execution:
+
+- Total test cases: 19
+- Passed: 19
 - Failed: 0
 
 ## Learning Outcomes
 
 - Building REST APIs using FastAPI
-- Implementing semantic search
-- Generating text embeddings
+- Implementing Retrieval-Augmented Generation concepts
+- Generating semantic text embeddings
+- Implementing Top-K document retrieval
+- Calculating cosine similarity
 - Connecting Python applications to PostgreSQL
 - Managing query history
-- Implementing API monitoring
+- Evaluating retrieval performance
+- Generating JSON evaluation reports
 - Writing automated tests using Pytest
 
 ## Author
